@@ -6,7 +6,7 @@ const timeout -> 10000ms
 const autoUpdatesChannel -> "latest"
 const statusLine -> bash scripts/statusline.sh (wrapper: node statusline.js, fallback jq)
 const env.BU_CDP_URL -> CDP dedykowanego profilu Chrome (port 9333), obie maszyny
-const enabledPlugins -> frontend-design, figma, playground, humanizer, watch (stripe=false)
+const enabledPlugins -> frontend-design, figma, playground, watch (stripe=false, humanizer=false: no-ai-slop pokrywa to samo; merge zachowuje wartosc z repo)
 const autoMode -> NIE synchronizowany z repo: uczy sie lokalnie, install.sh --update go zachowuje
 
 ## fx

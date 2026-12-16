@@ -40,3 +40,6 @@ safe:0|1 -> wszystkie jsonl sa w repo, mozna kasowac
 ## Powiazania
 > settings.json (SessionStart, Stop), install.sh (--health), CLAUDE.md (Izolacja sesji)
 < docs/worktree-init.md, docs/settings.md
+
+## /resume i picker
+Sesje z worktree w `/resume` (stan 2.1.312): picker sam czyta katalogi ZYWYCH worktree, ale DOMYSLNIE pokazuje tylko sesje biezacego worktree. **Ctrl+W** w pickerze = wszystkie worktree repo; nie ma ustawienia, ktore by to utrwalilo. Po `ExitWorktree` Claude sam przenosi transkrypt do katalogu repo. Hook `SessionStart`+`Stop` lata tylko dziure: worktree skasowany bez `ExitWorktree` -> transkrypt przeniesiony do katalogu repo; sprzata tez kopie `.superseded-*` (ten sam inode) i puste katalogi. Zywych worktree nie dotyka (hardlinki kolidowaly z natywnym przenoszeniem).
