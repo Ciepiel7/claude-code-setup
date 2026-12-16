@@ -15,13 +15,10 @@ install.sh                 — tier-aware: --type=, --auto-detect, --init-projec
 agents/
   code-reviewer.md         — Tier 1: review dowolnego jezyka
   doc-maintainer.md        — Tier 1: utrzymanie docs/*.md
-  git-workflow.md          — Tier 1: commity, PRy, changelog, tagi
   security-auditor.md      — Tier 1: OWASP Top 10 audit
   debug-assistant.md       — Tier 1: systematyczne debugowanie
   test-runner.md           — Tier 1: wykrywanie i uruchamianie testow
   dependency-auditor.md    — Tier 1: audyt zaleznosci (CVE, outdated)
-  project-detector.md      — Tier 1: auto-detect stack i konwencji
-  health-checker.md        — Tier 1: diagnostyka systemu agentow
   team-recipes.md          — gotowe kompozycje Agent Teams (full-review, pre-deploy, debug)
   board-{sceptyk,realista,analityk,strateg}.md — Tier 1: Board, ocena pomyslu z 4 stron (Recipe 8 w team-recipes.md)
   scout.md                 — Tier 1: rozpoznanie repo (haiku), zamiast wbudowanego Explore

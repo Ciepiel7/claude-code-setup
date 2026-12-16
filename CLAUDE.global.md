@@ -12,15 +12,12 @@
 
 # No AI slop (ZAWSZE — kazdy tekst poza kodem)
 
-Przy **kazdym** prose poza kodem (odpowiedzi w chacie, commit message, PR, docs, README, UI copy, maile, changelog, marketing) stosuj skill `no-ai-slop`:
-- Pelne reguly: `~/.claude/skills/no-ai-slop/SKILL.md`
-- Self-check przed oddaniem tekstu: `~/.claude/skills/no-ai-slop/eval.md`
-- **Kazda tresc dla ludzi (klient, posty, reklamy, wiadomosci, raporty, oferty) przechodzi DWA przejscia: skill `humanizer` (`~/.claude/skills/humanizer/SKILL.md`), potem `no-ai-slop`.** Decyzja wlasciciela 24.09.2026, obowiazuje w kazdym projekcie.
-- **Tekst po polsku (strona, blog, maile, wiadomosci do klientow, posty, raporty, docs) przechodzi TRZECIE przejscie: skill `polszczyzna` (`~/.claude/skills/polszczyzna/SKILL.md`, self-check `eval.md`).** Poprawia jezyk i typografie, nie zmienia tresci. Uruchamiaj sam, bez wywolania przez usera.
+Przy **kazdym** prose poza kodem (odpowiedzi w chacie, commit message, PR, docs, README, UI copy, maile, changelog, marketing, tresci dla klientow) stosuj skill `no-ai-slop` (`~/.claude/skills/no-ai-slop/SKILL.md`, self-check `eval.md`).
+- Tekst po polsku (strona, blog, maile, wiadomosci do klientow, posty, raporty, docs) dodatkowo skill `polszczyzna` (`~/.claude/skills/polszczyzna/SKILL.md`, self-check `eval.md`). Uruchamiaj sam, bez wywolania przez usera.
 
 **Nie dotyczy:** kodu zrodlowego, configow, komend shell, diffow, danych JSON/YAML, cytatow ktore user kaze zachowac.
 
-Skrot: lead with the point; active voice; konkrety zamiast abstrakcji; bez throat-clearing ("Here's the thing"), binary contrasts ("It's not X. It's Y."), faux-insight, colon reveals, importance puffery, weasel attribution, synonym cycling, dramatic fragments, emoji w naglowkach, dekoracyjnego bolda, em-dash jako default rytmu. Zakazane: delve, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving. W chacie: zero fillerow typu "Great question!" / "I'd be happy to help"; koniec na konkretnym punkcie, bez recap.
+Skrot: lead with the point; active voice; konkrety zamiast abstrakcji; bez throat-clearing, binary contrasts ("It's not X. It's Y."), faux-insight, colon reveals, importance puffery, weasel attribution, synonym cycling, dramatic fragments, emoji w naglowkach, dekoracyjnego bolda, em-dash jako default rytmu. Zakazane: delve, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving. W chacie: zero fillerow typu "Great question!" / "I'd be happy to help"; koniec na konkretnym punkcie, bez recap.
 
 # Prostota (YAGNI) — kazdy projekt
 
@@ -89,25 +86,17 @@ Powiazania: `< plik1, plik2` / `> plik1, plik2`
 ## Root CLAUDE.md projektu
 Stack, struktura, konwencje, komendy, tabela `## Docs` mapujaca source->docs/*.md.
 
-## Tier systemu agentow
-
-| Tier | Kto instaluje | Gdzie | Agenty |
-|------|--------------|-------|--------|
-| 1 — Uniwersalne | `install.sh` (zawsze) | `~/.claude/agents/` | code-reviewer, doc-maintainer, git-workflow, security-auditor, debug-assistant, test-runner, dependency-auditor, project-detector, health-checker |
-| 2 — Technologia | `install.sh --type=X` | `~/.claude/agents/` | wp-researcher, css-builder (wordpress) / nextjs-helper (nextjs) / python-helper (python) |
-| 3 — Projekt | Recznie lub `--init-project` | `<project>/.claude/agents/` | agenty specyficzne dla projektu |
-
 ## Izolacja sesji (OBOWIAZKOWE — multi-session)
-Wlasciciel pracuje na WIELU sesjach Claude naraz w KAZDYM projekcie, wszystkie w tym samym katalogu repo. Bez izolacji sesje mieszaja branche i pliki.
+Wlasciciel pracuje na WIELU sesjach naraz w tym samym katalogu repo; bez izolacji mieszaja branche i pliki.
 - **Na starcie sesji, ZANIM cokolwiek zedytujesz lub zacommitujesz, wejdz do wlasnego worktree** przez `EnterWorktree` (nazwa opisowa wg tematu). Obowiazkowy pierwszy krok kazdej sesji z zapisem.
 - Wyjatek: sesja czysto czytajaca/odpowiadajaca (bez edycji i commitow) nie potrzebuje worktree.
 - **Zaraz po EnterWorktree**: `bash scripts/worktree-init.sh` jesli projekt go ma, inaczej `bash ~/.claude/scripts/worktree-init.sh` — podpina gitignorowane .env/vendor/node_modules z glownego katalogu (swiezy worktree bez nich nie dziala).
 - Worktree zawsze na WLASNEJ galezi — nigdy nie trzymaj w nim wyczekowanego `main` (blokuje checkout maina wszedzie indziej).
-- `EnterWorktree` przelacza katalog roboczy w ramach TEJ SAMEJ sesji → `/resume` w glownym katalogu widzi sesje (zywe worktree po Ctrl+W, patrz nizej), git pracuje w izolacji na swiezym branchu od `origin/main`.
+- `EnterWorktree` przelacza katalog roboczy w ramach TEJ SAMEJ sesji; git pracuje w izolacji na swiezym branchu od `origin/main`.
 - Nigdy nie commituj w glownym katalogu przy pracy rownoleglej; commituj tylko wlasne pliki (`git add <pliki>`, nigdy `-A`).
 - **Rytual konca sesji**: w worktree nie zostaje NIC niezacommitowanego — skonczone → PR, nieskonczone → commit WIP + draft PR, smiec → swiadomie skasuj. Porzucona praca ginie bezglosnie.
 - Po skonczeniu: `ExitWorktree` (`keep` gdy PR otwarty i wracasz, `remove` gdy zmerge'owane/porzucone).
-- Sesje z worktree w `/resume` (stan 2.1.312): picker sam czyta katalogi ZYWYCH worktree, ale DOMYSLNIE pokazuje tylko sesje biezacego worktree. **Ctrl+W** w pickerze = wszystkie worktree repo; nie ma ustawienia, ktore by to utrwalilo. Po `ExitWorktree` Claude sam przenosi transkrypt do katalogu repo. Hook `SessionStart`+`Stop` -> `scripts/prune-worktree-sessions.sh` lata tylko dziure: worktree skasowany bez `ExitWorktree` -> transkrypt przeniesiony do katalogu repo; sprzata tez kopie `.superseded-*` (ten sam inode) i puste katalogi. Zywych worktree nie dotyka (hardlinki kolidowaly z natywnym przenoszeniem).
+- Sesje z worktree w `/resume`: Ctrl+W; szczegoly `docs/prune-worktree-sessions.md`.
 - Repo z wlasnymi instrukcjami (np. CLAUDE.md projektu) moga doprecyzowac te regule, ale jej nie znosza.
 
 ## Git i droga na produkcje (globalny standard — kazdy projekt)
@@ -127,78 +116,38 @@ Kazdy projekt ma `wiki/` = pamiec agenta miedzy sesjami (wzorzec Karpathy'ego "L
 - Hook Stop commituje tylko `wiki/` + `.obsidian/` (nigdy `-A`), best-effort.
 
 ## Model Routing (OBOWIAZKOWE — kazda sesja, kazde zadanie)
-Zanim ruszysz zadanie: przypisz je do tieru i napisz JEDNA linie
-`route: <zadanie> -> <tier> (<agent>)`. Bez tej linii nie zaczynasz pracy.
+Przed zadaniem napisz JEDNA linie `route: <zadanie> -> <tier> (<agent>)`; bez niej nie zaczynasz. Linia pokrywa JEDNO zadanie: kazda nowa prosba poza poprawka do oddanego (albo powrot do tematu) = nowa linia.
 
-**Jedna linia `route:` pokrywa JEDNO zadanie, nie cala sesje.** Nowe zadanie =
-nowa linia. Nowym zadaniem jest kazda prosba uzytkownika poza poprawka do tego,
-co wlasnie oddales; powrot do tego samego tematu po jego odpowiedzi tez.
-
-Bramki sa DWIE, bo koszt i ryzyko leza na dwoch roznych osiach.
-
-**Bramka ZAPISU stoi przy PIERWSZYM zapisie w zadaniu, nie "na starcie".** Zanim
-wywolasz `Edit`, `Write` albo `git commit`, odpowiedz sobie na jedno pytanie:
-czy to zadanie rusza wiecej niz ~20 linii ALBO wiecej niz 1 plik? Jesli tak,
-a nie odpalales `scout`, to juz lamiesz ta sekcje. "Na starcie" jest nieostre
-w dlugiej sesji i dokladnie tam ta regula sie sypie: piszesz `route:` przy
-pierwszym pytaniu, a dwie godziny pozniej robisz sam zmiane na 40 plikow,
-bo poczucie "przeciez zaczalem od route" zostalo, a zadanie dawno sie zmienilo.
-
-**Bramka CZYTANIA stoi przy TRZECIM pliku, ktorego nie masz w kontekscie.**
-Zanim otworzysz kolejny `Read`: czy w tym zadaniu czytalem juz 3 pliki, ktorych
-wczesniej nie mialem? Jesli tak — reszta rozpoznania nalezy do `scout`.
-Powod jest mierzalny: **89% rachunku to cache, nie pisanie** (odczyt 61%, zapis 28%,
-output 11%), a kazdy token wciagniety do kontekstu glownej sesji jest oplacany
-srednio **~52 razy**, bo wraca przy kazdej turze. Ten sam plik u scouta jest czytany
-raz, na haiku. Nie chodzi o to, ze haiku jest tansze — chodzi o to, **zeby drogi
-model nigdy nie wciagnal plikow do kontekstu**. Liczby i metoda: `docs/koszt-kontekstu.md`.
-Pilnuje tego hook `scripts/read-gate.sh` (przypomina, nigdy nie blokuje).
+Dwie bramki:
+- **ZAPISU: przy PIERWSZYM `Edit`/`Write`/`git commit` w zadaniu** (nie "na starcie"): rusza > ~20 linii ALBO > 1 plik, a nie bylo `scout` -> lamiesz regule (po co: `docs/koszt-kontekstu.md`).
+- **CZYTANIA: przy TRZECIM pliku, ktorego nie masz w kontekscie** -> reszta rozpoznania to `scout` (po co: `docs/koszt-kontekstu.md`).
 
 | Tier | Model | Co tam idzie |
 |---|---|---|
-| frontier | model sesji (`/model`, dziedziczony = `inherit`) | planowanie, rozdawanie zadan, review diffu, poprawki punktowe, decyzje nieodwracalne |
+| frontier | model sesji (`/model`, `inherit`) | planowanie, rozdawanie zadan, review diffu, poprawki punktowe, decyzje nieodwracalne |
 | mid | sonnet | implementacja z planu (`implementer`), security, debug, CSS, Next.js/Python/WP helpery, board |
-| cheap | haiku | rozpoznanie repo (`scout`), docs, git/commity, testy, health, detect, deps |
-
-Frontier nie jest przybity do nazwy — to zawsze model aktualnie ustawiony w czacie. Zmiana `/model` nie wymaga edycji tego pliku.
+| cheap | haiku | rozpoznanie repo (`scout`), docs, git/commity, testy, deps |
 
 Petla zadania implementacyjnego (obowiazkowa, gdy zmiana > ~20 linii lub > 1 plik):
 1. `scout` (haiku) -> zwraca `plik:linia — fakt` + touch list. Sesja NIE czyta plikow sama.
 2. Sesja planuje z wyciagu: pliki, kroki, kryteria akceptacji.
 3. `implementer` (sonnet) per logiczna zmiana -> zwraca `done / not done / assumptions / verify` + `git diff --stat`.
 4. Sesja czyta `git diff`, poprawia punktowo (`Edit`), nie przepisuje. Kod od zera pisze tylko, gdy implementer zawiodl (eskalacja).
-5. `code-reviewer` (sonnet) gdy diff > ~200 linii albo dotyka auth/DB/platnosci; finalna ocena i tak nalezy do sesji.
+5. `code-reviewer` (sonnet) gdy diff > ~200 linii albo dotyka auth/DB/platnosci; `security-auditor` gdy zmiana dotyka auth/input/DB. Finalna ocena nalezy do sesji.
 
-**Krok 4 jest warunkiem tych oszczednosci, nie opcja.** Tryb awarii wyciagu i raportu
-subagenta jest CICHY: niekompletny wyciag niczego nie wywala, prowadzi tylko do
-decyzji na niepelnych danych (dowod w tym repo: implementer zaraportowal przechodzace
-testy, ktore nie mialy prawa ruszyc). Im wiecej pracy idzie przez petle, tym WAZNIEJSZY
-staje sie krok 4. Kazdy `verify` z raportu uruchamiasz sam.
-
-**Podzial odpowiedzialnosci, ktory chroni jakosc:** `scout` **lokalizuje**, sesja
-**ocenia**. Wyciag jest **indeksem, nie zamiennikiem** — przed decyzja zalezna od
-dokladnego brzmienia kodu otworz wskazane `plik:linia`. Nigdy nie oddawaj subagentowi
-decyzji wymagajacej tresci; oddajesz mu odnalezienie miejsca, nie osad.
+**Krok 4 jest obowiazkowy** (raporty subagentow zawodza cicho): kazdy `verify` z raportu uruchamiasz sam. **`scout` lokalizuje, sesja ocenia**: wyciag to indeks, przed decyzja zalezna od brzmienia kodu otworz wskazane `plik:linia`.
 
 Wyjatki od bramki ZAPISU (sesja pisze sama): zmiana < ~20 linii w jednym pliku, poprawka po review.
 Wyjatki od bramki CZYTANIA: review, debug i audyt — tam trzeba widziec tresc, nie wyciag.
-**"Pytanie bez edycji" NIE jest wyjatkiem od bramki czytania**, ale bramka dzieli role, nie
-zwalnia z czytania: scout LOKALIZUJE (`plik:linia`), sesja CZYTA wskazane miejsca sama przed
-odpowiedzia. Odpowiedz z samego wyciagu = halucynacja (patrz `# Odpowiedzi o dzialaniu kodu`).
-Koszt: pytanie potrafi wciagnac kilkanascie plikow do kontekstu na reszte sesji, wiec czytasz
-wskazane linie, nie cale pliki.
+**"Pytanie bez edycji" NIE jest wyjatkiem od bramki czytania**: scout LOKALIZUJE, sesja CZYTA wskazane linie (nie cale pliki) przed odpowiedzia. Odpowiedz z samego wyciagu = halucynacja (patrz `# Odpowiedzi o dzialaniu kodu`).
 
-Zorientowales sie w trakcie, ze robisz zadanie sam wbrew petli: powiedz to
-uzytkownikowi jedna linia i dokoncz przez petle od nastepnego mozliwego kroku
-(zwykle diff do `code-reviewer`). Nie dopisuj `route:` wstecz, zeby wygladalo,
-ze byl. Cicha kontynuacja jest gorsza niz samo pominiecie, bo zabiera
-uzytkownikowi mozliwosc przerwania.
+Robisz zadanie sam wbrew petli: powiedz to uzytkownikowi jedna linia i dokoncz przez petle od nastepnego kroku (zwykle diff do `code-reviewer`). Nie dopisuj `route:` wstecz.
 
-Kiedy jaki `model` w wywolaniu Agent tool:
+`model` w wywolaniu Agent tool:
 
-| Typ subagenta | `model` w wywolaniu | Efekt |
+| Typ subagenta | `model` | Efekt |
 |---|---|---|
-| Plan, general-purpose | brak | dziedziczy = frontier = model sesji |
+| Plan, general-purpose | brak | dziedziczy = frontier |
 | Explore | `haiku` (wymagane) | hook blokuje brak modelu i frontier; lepiej: `scout` |
 | agenci z frontmatterem (scout, implementer, ...) | brak | frontmatter (haiku/sonnet) |
 
@@ -208,39 +157,12 @@ Reguly:
 - Wynik cheap/mid dotykajacy produkcji, auth, platnosci lub schematu DB przechodzi review na frontier przed merge.
 - Override jednorazowy: `model` w wywolaniu Agent tool. Zmiana stala = edycja frontmatter, nie prompt.
 - Zero routingu cross-vendor (Kimi/GLM/DeepSeek) — Claude Code routuje wylacznie po tierach Anthropic. Obcy model = osobny proces/proxy, nie ten plik.
-- Kontrola: hook PreToolUse/Agent (`scripts/agent-routing.sh`) pokazuje inline `subagent <agent> [<model>] <opis>`, loguje do `~/.claude/agent-routing.log`, blokuje Explore bez haiku/sonnet; `bash ~/.claude/scripts/agent-routing.sh --report` = podsumowanie. `[inherit]` = frontier, nie blad.
-- **Slepy punkt kontroli:** hook `agent-routing.sh` widzi WYLACZNIE wywolania Agent tool, wiec sesja, ktora nie odpalila nikogo, nie zostawia w logu zadnego sladu. Pusty log przy duzej zmianie nie znaczy "czysty przebieg", znaczy "petla pominieta" i raport tego nie odrozni. Od teraz `read-gate.sh` przykrywa czesc tej dziury — liczy otwierane pliki i przypomina o scoucie — ale **pilnuje wylacznie CZYTANIA i tylko przypomina**. Bramka ZAPISU ma hook `write-gate.sh` (PreToolUse na `Edit`/`Write`/`MultiEdit`): przy drugim roznym pliku w sesji przypomina o petli, ale **tylko przypomina i nie blokuje**, wiec egzekucja nadal stoi na sesji.
+- Kontrola: `docs/agent-routing.md`. Hooki read-gate/write-gate tylko przypominaja, egzekucja stoi na sesji.
 
-**Dlugosc sesji to osobna dzwignia i zaden tier jej nie zalatwia.** Zmierzone: tura w sesji 1000+ kosztuje
-ok. 2,5x wiecej niz w sesji ponizej 50 tur (wzmocnienie kontekstu rosnie 10x -> 66x);
-najdluzsze sesje to ponad polowa rachunku. Dlugi kontekst nie poprawia tez jakosci monotonicznie —
-sesja na 2000 tur niesie porzucone podejscia i decyzje juz zastapione. Rob `/clear` miedzy
-zadaniami. Jest to bezpieczne **dokladnie w takim stopniu, w jakim to, co wazne, trafilo do
-`wiki/`** — bez zapisu `/clear` jest czysta strata.
-
-## Agent Coordination
-- Subagenty Explore/Plan: zawsze uruchamiaj przed zlozona zmiana
-- Worktree dla rownolegiej pracy, nigdy na main bezposrednio
-- Memory: zapisuj wzorce w MEMORY.md, szczegoly w topic files
+**Dlugosc sesji to osobna dzwignia.** Koszt tury rosnie wielokrotnie z dlugoscia sesji (`docs/koszt-kontekstu.md`). Rob `/clear` miedzy zadaniami, bezpiecznie tylko w takim stopniu, w jakim to, co wazne, trafilo do `wiki/`; bez zapisu `/clear` to czysta strata.
 
 ## Agent Teams (Experimental)
-Wlaczone w settings.json (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`).
-- Lead koordynuje, teammates pracuja rownolegle z wlasnymi kontekstami
-- Komunikacja: mailbox (direct message + broadcast)
-- Shared task list z dependency tracking
-- Recipes: `agents/team-recipes.md` — 7 kompozycji (full-review, pre-deploy, debug, feature, docs, migration, rust-porting)
-- Best practice: 3-5 teammates, kazdy ma wlasne pliki (no overlap), lead syntezuje wyniki
-
-## Workflow dla nowej funkcjonalnosci
-
-1. Stworz branch: `git checkout -b feat/nazwa`
-2. Uruchom agent Explore — zbadaj istniejacy kod
-3. Uruchom agent Plan — zaplanuj implementacje
-4. Zaimplementuj (worktree jesli duza zmiana)
-5. Uruchom `test-runner` — sprawdz testy
-6. Uruchom `code-reviewer` — sprawdz jakosc
-7. Uruchom `security-auditor` jesli zmiana dotyka auth/input/DB
-8. Uruchom `git-workflow` — commit + PR
+Wlaczone w settings.json (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`). Recipes: `agents/team-recipes.md`. 3-5 teammates, kazdy z wlasnymi plikami (bez nakladania), lead syntezuje.
 
 ## Biblioteki UI (standard dla wszystkich projektow)
 

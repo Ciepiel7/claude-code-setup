@@ -27,3 +27,10 @@ fn test-settings-merge -> scripts/test-settings-merge.sh weryfikuje merge na fix
 
 ## deps
 > scripts/doc-check.sh, scripts/skills-manifest.sh (skills.txt), settings.json, CLAUDE.global.md, agents/*.md
+
+## tiery agentow
+| Tier | Kto instaluje | Gdzie | Agenty |
+|------|--------------|-------|--------|
+| 1 — Uniwersalne | `install.sh` (zawsze) | `~/.claude/agents/` | lista TIER1_AGENTS w install.sh |
+| 2 — Technologia | `install.sh --type=X` | `~/.claude/agents/` | wp-researcher, css-builder (wordpress) / nextjs-helper (nextjs) / python-helper (python) |
+| 3 — Projekt | Recznie lub `--init-project` | `<project>/.claude/agents/` | agenty specyficzne dla projektu |

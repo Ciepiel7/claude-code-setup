@@ -12,7 +12,7 @@ The main idea is cost and quality control. An expensive model plans and reviews,
 
 | Tier | Model | Agents |
 |---|---|---|
-| Recon | haiku | `scout` (reads the repo and returns `file:line — fact` instead of whole files), `test-runner`, `git-workflow`, `doc-maintainer`, `health-checker`, `dependency-auditor`, `project-detector` |
+| Recon | haiku | `scout` (reads the repo and returns `file:line — fact` instead of whole files), `test-runner`, `doc-maintainer`, `dependency-auditor` |
 | Implementation | sonnet | `implementer` (writes code from a plan and returns done / not done / assumptions / verify), `code-reviewer`, `security-auditor`, `debug-assistant` |
 | Project type | sonnet | `nextjs-helper`, `python-helper`, `wp-researcher`, `css-builder`, `crate-explorer`, `parity-tracker` |
 | Board | sonnet | four agents that judge whether a project is worth doing: sceptic, realist, analyst, strategist |
@@ -43,15 +43,15 @@ The main idea is cost and quality control. An expensive model plans and reviews,
 
 | Area | Skills |
 |---|---|
-| Writing | `humanizer` (Claude Code plugin), `no-ai-slop` ([petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)) |
+| Writing | `no-ai-slop` ([petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)) |
 | Browser and tooling | `browser-harness` ([browser-use/browser-harness](https://github.com/browser-use/browser-harness)), `find-skills` ([vercel-labs/skills](https://github.com/vercel-labs/skills)) |
 | Frontend and design | `unslop` (Claude Code plugin, [heydamir/unslop](https://github.com/heydamir/unslop), the main design skill: fixes UI that looks AI-generated), `logo-design` (Claude Code plugin, [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill)), `web-design-guidelines` ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)), `vercel-react-best-practices` ([vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)), `nextjs16-skills` ([gocallum/nextjs16-agent-skills](https://github.com/gocallum/nextjs16-agent-skills)), `authjs-skills` ([gocallum/nextjs16-agent-skills](https://github.com/gocallum/nextjs16-agent-skills)), `awwwards-animations` ([devmartinese/awwwards-animations-skill](https://github.com/devmartinese/awwwards-animations-skill)), `gsap-master` ([su69ar/rdnax-gsap-master](https://github.com/su69ar/rdnax-gsap-master)), `threejs` ([mrgoonie/claudekit-skills](https://github.com/mrgoonie/claudekit-skills)), `accessibility-a11y` ([mindrally/skills](https://github.com/mindrally/skills)), `performance` ([addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills)) |
 | Databases | `postgres-drizzle` ([ccheney/robust-skills](https://github.com/ccheney/robust-skills)), `drizzle-orm` ([constructive-io/constructive-skills](https://github.com/constructive-io/constructive-skills)), `mysql` ([planetscale/database-skills](https://github.com/planetscale/database-skills)) |
-| PHP and WordPress | `php-pro` ([jeffallan/claude-skills](https://github.com/jeffallan/claude-skills)), `php-best-practices` ([asyrafhussin/agent-skills](https://github.com/asyrafhussin/agent-skills)), `phpunit-best-practices` ([pentiminax/phpunit-best-practices](https://github.com/pentiminax/phpunit-best-practices)), `woocommerce` ([mindrally/skills](https://github.com/mindrally/skills)), `wordpress-security-validation` ([bobmatnyc/claude-mpm-skills](https://github.com/bobmatnyc/claude-mpm-skills)) |
+| PHP and WordPress | `php-best-practices` ([asyrafhussin/agent-skills](https://github.com/asyrafhussin/agent-skills)), `phpunit-best-practices` ([pentiminax/phpunit-best-practices](https://github.com/pentiminax/phpunit-best-practices)), `woocommerce` ([mindrally/skills](https://github.com/mindrally/skills)), `wordpress-security-validation` ([bobmatnyc/claude-mpm-skills](https://github.com/bobmatnyc/claude-mpm-skills)) |
 | Python | `python-performance-optimization` ([wshobson/agents](https://github.com/wshobson/agents)) |
 | Security | `security-review` ([getsentry/skills](https://github.com/getsentry/skills)) |
-| SEO | `seo` ([addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills)), `seo-audit` ([seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill)), `ecommerce-seo-audit` ([affilino/ecommerce-seo-audit-skill](https://github.com/affilino/ecommerce-seo-audit-skill)) |
-| Payments | `stripe` ([mindrally/skills](https://github.com/mindrally/skills)), `upgrade-stripe` ([stripe/ai](https://github.com/stripe/ai)) |
+| SEO | `seo-audit` ([seo-skills/seo-audit-skill](https://github.com/seo-skills/seo-audit-skill)), `ecommerce-seo-audit` ([affilino/ecommerce-seo-audit-skill](https://github.com/affilino/ecommerce-seo-audit-skill)) |
+| Payments | `stripe` ([mindrally/skills](https://github.com/mindrally/skills)) |
 
 **Templates:** `project-template/` (project `CLAUDE.md` and settings) and `wiki-template/`.
 

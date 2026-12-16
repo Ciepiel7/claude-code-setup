@@ -26,3 +26,7 @@ echo '{"tool_name":"Agent","tool_input":{"subagent_type":"Plan"}}' | bash script
 < CLAUDE.md (## Model Routing)
 > ~/.claude/agents/*.md (frontmatter model); agents/scout.md zastepuje Explore
 > scripts/read-gate.sh (wspoldziela plik stanu ~/.claude/.read-gate/<session_id>)
+
+## kontrola i slepy punkt
+- Hook PreToolUse/Agent (`scripts/agent-routing.sh`) pokazuje inline `subagent <agent> [<model>] <opis>`, loguje do `~/.claude/agent-routing.log`, blokuje Explore bez haiku/sonnet; `bash ~/.claude/scripts/agent-routing.sh --report` = podsumowanie. `[inherit]` = frontier, nie blad.
+- Slepy punkt kontroli: hook widzi WYLACZNIE wywolania Agent tool, wiec sesja, ktora nie odpalila nikogo, nie zostawia w logu zadnego sladu. Pusty log przy duzej zmianie nie znaczy "czysty przebieg", znaczy "petla pominieta" i raport tego nie odrozni. `read-gate.sh` przykrywa czesc tej dziury (liczy otwierane pliki, przypomina o scoucie), `write-gate.sh` (PreToolUse na `Edit`/`Write`/`MultiEdit`) przy drugim roznym pliku w sesji przypomina o petli. Oba tylko przypominaja i nie blokuja, wiec egzekucja stoi na sesji.

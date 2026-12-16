@@ -67,3 +67,7 @@ rekurencyjnie.
 ## Sprawdzian
 Skutecznosc zmiany: udzial subagentow w wolumenie ma rosnac powyzej 13%,
 a wzmocnienie kontekstu spadac ponizej 52x.
+
+## dlaczego bramka ZAPISU stoi przy pierwszym zapisie
+"Na starcie" jest nieostre w dlugiej sesji: `route:` przy pierwszym pytaniu, a dwie godziny pozniej zmiana na 40 plikow robiona sama, bo poczucie "zaczalem od route" zostalo, a zadanie sie zmienilo. Stad bramka przy pierwszym Edit/Write/commit.
+Dlugi kontekst nie poprawia tez jakosci monotonicznie: sesja na 2000 tur niesie porzucone podejscia i decyzje juz zastapione.
